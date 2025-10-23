@@ -1,0 +1,244 @@
+{
+  "name": "Sellflux para Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/sellflux-cadastro",
+        "responseMode": "=onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e54bc7d6-c90e-4cd8-896c-79cd5d928c4a",
+      "name": "Webhook",
+      "webhookId": "a15f1ae8-5c13-4bb7-a7f3-aa42a5b32e5b"
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1nENP08oa1e3_CxggU6BOeHnWnTbH_ZNrLFC2nQiAaek",
+          "mode": "list",
+          "cachedResultName": "LEADS LOJISTAS HUG",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nENP08oa1e3_CxggU6BOeHnWnTbH_ZNrLFC2nQiAaek/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2005408724,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1nENP08oa1e3_CxggU6BOeHnWnTbH_ZNrLFC2nQiAaek/edit#gid=2005408724"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Telefone",
+              "displayName": "Telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Formato de vendas",
+              "displayName": "Formato de vendas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CNPJ",
+              "displayName": "CNPJ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "POSSUI CNPJ",
+              "displayName": "POSSUI CNPJ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cidade",
+              "displayName": "Cidade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "code",
+              "displayName": "code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        0
+      ],
+      "id": "4ccecc18-b8df-4e09-bce2-3f3b4e871177",
+      "name": "Append row in sheet1",
+      "executeOnce": false,
+      "credentials": {
+        "googleApi": {
+          "id": "Lkefhp8GYPv5WUxe",
+          "name": "google-sheets-fix"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = [];\n\nfor (const item of $input.all()) {\n  const json = item.json;\n  const body = json.body || {}; // pega o corpo do webhook\n\n  items.push({\n    json: {\n      \"Nome\": body.name || '',\n      \"Email\": body.email || '',\n      \"Telefone\": body.phone || '',\n      \"Score\": body.lead_id || '',\n      \"Data\": new Date().toISOString(),\n      \"Formato de vendas\": Array.isArray(body.tags) ? body.tags.join(', ') : (body.tags || ''),\n      \"CNPJ\": body.additional_data?.CNPJ || '',\n      \"POSSUI CNPJ\": body.additional_data?.cnpj || '',\n      \"Estado\": body.additional_data?.estado || '',\n      \"Cidade\": body.additional_data?.cidade || ''\n    }\n  });\n}\n\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        0
+      ],
+      "id": "717074d5-9cf5-437f-9a89-70f4fe7ae7da",
+      "name": "Code in JavaScript"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "name": "First item",
+          "code": 1
+        }
+      },
+      {
+        "json": {
+          "name": "Second item",
+          "code": 2
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4b56d5fc-eef5-45f0-975b-15b481cb2733",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "92bb2359c883144dfeeae20272cbcc77aa8c62daaadbaa029b67cc862669a29e"
+  },
+  "id": "40NLmgxrIum7X0BS",
+  "tags": []
+}
